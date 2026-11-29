@@ -38,6 +38,27 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
+## Image compression
+
+Pushed images use [zstd](https://jkroepke.de/2026/11/smaller-container-images-with-zstd/) layer compression (level 9) by default.
+Compared to gzip this produces roughly 10-20% smaller images and decompresses several times faster on pull.
+All layers, including the ones from the base image, are re-compressed and published with OCI media types.
+
+Pulling zstd images requires Docker Engine >= 23.0, containerd >= 1.5, or a current Podman/CRI-O.
+Older clients, scanners or tools that unpack layers and lack zstd support will fail to pull the image.
+To keep the previous behaviour, switch back to gzip:
+
+```yaml
+        with:
+          compression: gzip
+          compression_level: "6"
+```
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `compression` | `zstd` | `zstd`, `gzip`, `estargz` or `uncompressed` |
+| `compression_level` | `9` | zstd `0-22` (levels above 10 map to BuildKit's best mode), gzip `0-9` |
+
 ## Published tags
 
 For a release `3.2.1` on `main` the action pushes these tags:

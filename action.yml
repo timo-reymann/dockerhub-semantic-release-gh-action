@@ -26,6 +26,14 @@ inputs:
     description: List of target platforms for build (as specified by docker/build-push-action)
     required: false
     default: null
+  compression:
+    description: Layer compression for pushed images (zstd, gzip, estargz or uncompressed). zstd requires Docker Engine >= 23.0 / containerd >= 1.5 on the pulling side
+    required: false
+    default: zstd
+  compression_level:
+    description: Compression level (zstd 0-22, gzip 0-9). BuildKit maps zstd levels above 10 to its best mode
+    required: false
+    default: "9"
 
 runs:
   using: composite
@@ -112,7 +120,7 @@ runs:
       with:
         context: .
         platforms: ${{ inputs.platforms }}
-        push: true
+        outputs: type=image,push=true,compression=${{ inputs.compression }},compression-level=${{ inputs.compression_level }},force-compression=true,oci-mediatypes=true
         sbom: true
         tags: ${{ steps.image-tags.outputs.tags }}
     - name: Docker Hub Description
