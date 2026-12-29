@@ -1,11 +1,14 @@
 dockerhub-semantic-release-gh-action
 ===
+
+<p align="center">
+	<img width="300" src="https://avatars.githubusercontent.com/u/54465427?v=4">
+</p>
+
 [![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/dockerhub-semantic-release-gh-action)](https://github.com/timo-reymann/dockerhub-semantic-release-gh-action/blob/main/LICENSE)
 
 <p align="center">
-	<img width="300" src="https://avatars.githubusercontent.com/u/54465427?v=4">
-    <br />
     Utilize semantic-release and publish images to docker hub automatically
 </p>
 
