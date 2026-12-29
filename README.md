@@ -1,5 +1,6 @@
 dockerhub-semantic-release-gh-action
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/dockerhub-semantic-release-gh-action)](https://github.com/timo-reymann/dockerhub-semantic-release-gh-action/blob/main/LICENSE)
 
 <p align="center">
@@ -7,13 +8,6 @@ dockerhub-semantic-release-gh-action
     <br />
     Utilize semantic-release and publish images to docker hub automatically
 </p>
-
-## Required for usage
-
-- docker hub account
-- Dockerfile is present in root folder
-- Token for pushing and updating the repo on docker hub
-
 
 ## Usage
 
@@ -37,6 +31,12 @@ jobs:
           dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+## Required for usage
+
+- docker hub account
+- Dockerfile is present in root folder
+- Token for pushing and updating the repo on docker hub
 
 ## Image compression
 
@@ -78,3 +78,5 @@ The version tag keeps the full version text. A prerelease such as `3.2.1-beta.1`
 | No release on `main` or `master` | `edge` |
 | No release on another branch | none (local `snapshot` build check only) |
 
+## License
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
